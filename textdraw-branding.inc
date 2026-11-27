@@ -45,7 +45,23 @@
 #endif
 #define _textdraw_branding_included
 
-#include <open.mp>
+// open.mp and SA-MP both provide the TextDraw natives, so only pull the umbrella
+// in when the host has not included one of them already.
+#if !defined _INC_open_mp && !defined _samp_included
+    #include <open.mp>
+#endif
+
+// The legacy 0.3.7 stdlib only defines the American spellings. Mapped here so one
+// source tree compiles on both targets.
+#if !defined TextDrawColour
+    #define TextDrawColour          TextDrawColor
+#endif
+#if !defined TextDrawBackgroundColour
+    #define TextDrawBackgroundColour TextDrawBackgroundColor
+#endif
+#if !defined TextDrawBoxColour
+    #define TextDrawBoxColour       TextDrawBoxColor
+#endif
 
 #include "textdraw-branding-config.inc"
 #include "textdraw-branding-pixels.inc"
@@ -205,7 +221,10 @@ stock TB_Build()
     format(line, sizeof line, "[BRAND] badge built: %d/%d boxes (%dx%d cells) scale=%d%%",
         valid, BRAND_PIX_RUNS, BRAND_PIX_COLS, BRAND_PIX_ROWS, TB_Scale);
     TB_LOG(line);
-    return (valid > 0);
+
+    // BRAND_HUD_MARK 0 is a supported configuration: wordmark only, no mosaic.
+    // Judge "built" on anything that actually exists, not on boxes alone.
+    return (valid > 0 || _:TB_Title != _:INVALID_TEXT_DRAW);
 }
 
 /** Free every slot the block holds. Safe to call twice. */

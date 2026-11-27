@@ -48,7 +48,8 @@
 
 #define BRAND_SUB_TEXT          "UNIVERSE"
 #define BRAND_SUB_Y             (73.6)
-#define BRAND_SUB_COLOUR        (0xD41113FF)
+// The subtitle colour is not set here: it is BRAND_ACCENT_COLOURS[accent], so the
+// accent picked at runtime always applies. Index 0 is the calibrated crimson.
 #define BRAND_SUB_LETTER_X      (0.24)
 #define BRAND_SUB_LETTER_Y      (1.20)
 
